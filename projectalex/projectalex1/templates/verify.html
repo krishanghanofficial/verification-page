@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Email</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+    <script src="{% static 'home.js' %}"></script>
+    <div class="bg-blob one"></div>
+<div class="bg-blob two"></div>
+<div class="bg-blob three"></div>
+
+
+<div class="container">
+    <h2>Email Verification</h2>
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <!-- VERIFY CODE FORM -->
+    <form method="post" action="{% url 'verify' %}">
+        {% csrf_token %}
+        <input name="username" placeholder="Username" required>
+        <input name="code" placeholder="Verification Code" required>
+        <button type="submit">Verify</button>
+    </form>
+
+    <hr>
+
+    <!-- RESEND CODE FORM -->
+    <form method="post" action="{% url 'resend_code' %}">
+        {% csrf_token %}
+        <input name="email" placeholder="Registered Email" required>
+        <button type="submit">Resend Code</button>
+    </form>
+</div>
+</body>
+</html>

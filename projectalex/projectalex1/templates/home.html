@@ -1,0 +1,281 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AVASKAR - Winter Chill</title>
+
+<!-- Google Fonts: Montserrat (headings), Open Sans (body) -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* Colors */
+  :root {
+    --color1: #B8E3E9; /* Light sky blue */
+    --color2: #93B1B5; /* Muted blue-gray */
+    --color3: #4F7C82; /* Teal blue */
+    --color4: #0B2E33; /* Dark blue */
+  }
+
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(270deg, var(--color1), var(--color3), var(--color4), var(--color2));
+    background-size: 800% 800%;
+    animation: backgroundGradient 20s ease infinite;
+    font-family: 'Open Sans', sans-serif;
+    min-height: 100vh;
+    color: var(--color4);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes backgroundGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Navbar */
+  nav {
+    background: var(--color4);
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 25px rgba(11, 46, 51, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    background: linear-gradient(45deg, var(--color1), var(--color3), var(--color2));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    user-select: none;
+    transition: filter 0.3s ease;
+  }
+
+  nav .logo:hover {
+    filter: drop-shadow(0 0 5px var(--color1));
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul li a {
+    color: var(--color2);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    padding-bottom: 4px;
+    position: relative;
+    transition: color 0.3s ease, transform 0.25s ease;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color1), var(--color3));
+    bottom: 0;
+    left: 0;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+  }
+
+  nav ul li a:hover {
+    color: var(--color1);
+    transform: scale(1.15);
+  }
+
+  nav ul li a:hover::after {
+    width: 100%;
+  }
+
+  /* Main content */
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6rem 3rem;
+    gap: 4rem;
+    user-select: none;
+  }
+
+  /* Text container */
+  .hero-text {
+    max-width: 600px;
+    color: var(--color4);
+  }
+
+  /* Heading */
+  .hero-text h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, var(--color1), var(--color3), var(--color2));
+    background-size: 300% 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: textGradient 6s ease infinite;
+  }
+
+  @keyframes textGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* Paragraph */
+  .hero-text p {
+    font-size: 1.3rem;
+    color: var(--color3);
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  /* Button */
+  .btn-primary {
+    background: linear-gradient(45deg, var(--color3), var(--color2));
+    color: var(--color1);
+    font-weight: 700;
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(79, 124, 130, 0.5);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px 5px var(--color1);
+    transform: scale(1.1);
+  }
+
+  /* Image container */
+  .hero-image {
+    position: relative;
+    width: 350px;
+    max-width: 100%;
+    border-radius: 20px;
+    overflow: visible;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.3));
+  }
+
+  .hero-image img {
+    width: 100%;
+    border-radius: 20px;
+    user-select: none;
+    display: block;
+  }
+
+  /* Mirror reflection */
+  .hero-image::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background-image: url('1.JPG');
+    background-size: cover;
+    background-position: center;
+    transform: scaleY(-1);
+    filter: blur(4px);
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .hero-image:hover::after {
+    opacity: 0.5;
+    filter: blur(2px);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--color4);
+    color: var(--color2);
+    text-align: center;
+    padding: 1.5rem 0;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    main {
+      flex-direction: column;
+      text-align: center;
+      padding: 3rem 2rem;
+      gap: 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+    }
+
+    .hero-image {
+      width: 80%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AVASKAR</div>
+  <ul>
+    <li><a href="#home" tabindex="1">Home</a></li>
+    <li><a href="#about" tabindex="2">About</a></li>
+    <li><a href="#services" tabindex="3">Services</a></li>
+    <li><a href="#contact" tabindex="4">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero-text" aria-label="Welcome message">
+    <h1>Embrace the Winter Chill</h1>
+    <p>Explore the serenity and beauty of winter through our thoughtfully crafted experiences, designed to inspire calm and wonder.</p>
+    <button class="btn-primary" tabindex="5">Discover More</button>
+  </section>
+
+  <section class="hero-image" aria-label="Winter chill themed image with reflection">
+    <img src="{% static '1.jpg' %}" alt="Winter Chill Image" />
+
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 AVASKAR. All rights reserved.
+</footer>
+
+</body>
+</html>
